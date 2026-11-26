@@ -9,7 +9,7 @@ GameObject.FindGameObjectsWithTag(タグの名前)
 Physics2D.OverlapCircleAll(座標, 半径, レイヤーのインデックス)
 ・・・２Dで、座標から半径内の物理演算(コライダーのある)オブジェクトすべて。レイヤ―は省いてもいい
 
-Physics2D.OverlapCircleAll(座標, 半径, レイヤーのインデックス)
+Physics2D.OverlapCircle(座標, 半径, レイヤーのインデックス)
 ・・・２Dで、座標から半径内の物理演算(コライダーのある)オブジェクトの内一つ。レイヤーは省いてもいい
 
 self.SetParent(何か)
