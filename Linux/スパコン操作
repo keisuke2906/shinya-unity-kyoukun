@@ -1,0 +1,20 @@
+mkdir -p <スクリプト置き場>
+cat > <スクリプト置き場>/<ジョブスクリプト名>.sh <<'EOF'
+#!/usr/bin/env bash
+#SBATCH --job-name=<ジョブ名>
+#SBATCH --partition=<パーティション名>
+#SBATCH --gres=gpu:<GPU枚数>
+#SBATCH --cpus-per-task=<CPUコア数>
+#SBATCH --mem=<メモリ容量>
+#SBATCH --time=<制限時間(HH:MM:SS)>
+#SBATCH --output=<ログ保存先パス>/%x-%j.out
+
+# === 2. 実行環境の準備（安全装置・作業場所・道具箱の有効化） ===
+set -euo pipefail
+cd <作業ディレクトリのパス>
+source <仮想環境のパス>/bin/activate
+export <環境変数名>=<値>
+
+# === 3. 指示内容（実際に計算ノードで実行させたい処理） ===
+<実行コマンド（pythonなど）> <プログラム本体ファイル> --config <指示内容ファイル(.yamlなど)>
+EOF
